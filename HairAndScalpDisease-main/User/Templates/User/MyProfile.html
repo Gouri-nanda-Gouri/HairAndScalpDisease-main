@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Profile | ReGrow</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+
+<body class="bg-light" style="background-color: #fff8f1 !important;">
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-light" style="background-color: #fff8f1;">
+    <div class="container">
+      <a class="navbar-brand fw-bold text-danger" href="#">ReGrow</a>
+      <div class="ms-auto">
+        <a href="#" class="text-dark me-4 text-decoration-none">Home</a>
+        <a href="#" class="text-dark me-4 text-decoration-none">Upload</a>
+        <a href="#" class="text-dark text-decoration-none">Logout</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Profile Section -->
+  <div class="container py-5">
+    <div class="text-center mb-4">
+      <h2 class="fw-bold" style="color: #222;">My Profile</h2>
+      <p class="text-muted">Your personal information and account settings.</p>
+    </div>
+
+    <div class="card shadow-sm mx-auto border-0 rounded-4" style="max-width: 500px; background-color: #fffdf8;">
+      <div class="card-body p-4 text-center">
+
+        <img src="{{Userdata.user_photo.url}}" class="rounded-circle shadow-sm mb-3" width="120" height="120"
+          alt="Profile Photo">
+
+        <h5 class="fw-bold mb-1">{{Userdata.user_name}}</h5>
+        <p class="text-muted mb-4">{{Userdata.user_email}}</p>
+
+        <div class="table-responsive">
+          <table class="table table-borderless text-start">
+            <tr>
+              <th class="text-secondary" style="width: 40%;">Contact</th>
+              <td>{{Userdata.user_contact}}</td>
+            </tr>
+            <tr>
+              <th class="text-secondary">Gender</th>
+              <td>{{Userdata.user_gender}}</td>
+            </tr>
+          </table>
+        </div>
+
+        <div class="d-flex justify-content-center gap-3 mt-4">
+          <a href="{% url 'User:EditProfile' %}" class="btn btn-danger rounded-pill px-4">Edit Profile</a>
+          <a href="{% url 'User:ChangePassword' %}" class="btn btn-outline-danger rounded-pill px-4">Change Password</a>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>

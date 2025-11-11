@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Profile</title>
+</head>
+
+<body>
+    <form action="" method="post">
+        {% csrf_token %}
+        <fieldset style="width: 400px; margin: auto; padding: 20px;">
+            <legend>
+                <h2>Edit Profile</h2>
+            </legend>
+            <table border="1" align="center">
+                <tr>
+                    <td>Name</td>
+                    <td><input type="text" name="txt_name" id="txt_name" value="{{editData.user_name}}"></td>
+                </tr>
+                <tr>
+                    <td>Email</td>
+                    <td><input type="text" name="txt_email" id="txt_email" value="{{editData.user_email}}"></td>
+                </tr>
+                <tr>
+                    <td>Contact</td>
+                    <td><input type="text" name="txt_contact" id="txt_contact" value="{{editData.user_contact}}"></td>
+                </tr>
+                
+                <tr>
+                    <td colspan="2" align="center"><input type="submit" value="Submit"></td>
+                </tr>
+            </table>
+        </fieldset>
+    </form>
+</body>
+
+</html>
+{% if msg %}
+<script>
+    alert("{{msg}}")
+    window.location= "{% url 'User:EditProfile' %}"
+</script>
+{% endif %}

@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Upload Issues | ReGrow</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+
+<body class="bg-light" style="background-color: #fff8f1 !important;">
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-light" style="background-color: #fff8f1;">
+    <div class="container">
+      <a class="navbar-brand fw-bold text-danger" href="#">ReGrow</a>
+      <div class="ms-auto">
+        <a href="#" class="text-dark me-4 text-decoration-none">Home</a>
+        <a href="#" class="text-dark me-4 text-decoration-none">Register</a>
+        <a href="#" class="text-dark text-decoration-none">Login</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Upload Section -->
+  <div class="container py-5">
+    <div class="text-center mb-5">
+      <h2 class="fw-bold" style="color: #222;">Upload Your Issues</h2>
+      <p class="text-muted">Share your observations or concerns to help us improve hair and scalp care solutions.</p>
+    </div>
+
+    <div class="card shadow-sm mx-auto border-0 rounded-4" style="max-width: 600px; background-color: #fffdf8;">
+      <div class="card-body p-4">
+        <form action="" method="post" enctype="multipart/form-data">
+          {% csrf_token %}
+          <div class="mb-3">
+            <label for="txt_title" class="form-label fw-semibold">Title</label>
+            <input type="text" name="txt_title" id="txt_title" class="form-control rounded-3 border-secondary-subtle"
+              placeholder="Enter title">
+          </div>
+          <div class="mb-3">
+            <label for="txt_desc" class="form-label fw-semibold">Description</label>
+            <textarea name="txt_desc" id="txt_desc" class="form-control rounded-3 border-secondary-subtle"
+              rows="3" placeholder="Enter description"></textarea>
+          </div>
+          <div class="mb-3">
+            <label for="file_info" class="form-label fw-semibold">File</label>
+            <input type="file" name="file_info" id="file_info"
+              class="form-control rounded-3 border-secondary-subtle">
+          </div>
+          <div class="text-center mt-4">
+            <button type="submit" class="btn btn-danger px-4 py-2 rounded-pill">Upload</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Uploaded Table -->
+    <div class="mt-5">
+      <h4 class="text-center fw-bold mb-3" style="color: #222;">Uploaded Files</h4>
+      <div class="table-responsive">
+        <table class="table table-bordered align-middle text-center shadow-sm rounded-3"
+          style="background-color: #fffdf8;">
+          <thead style="background-color: #ffede0;">
+            <tr>
+              <th>S.No</th>
+              <th>Title</th>
+              <th>Description</th>
+              <th>Uploaded Date</th>
+              <th>File</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for i in uploadData %}
+            <tr>
+              <td>{{ forloop.counter }}</td>
+              <td>{{ i.upload_title }}</td>
+              <td>{{ i.upload_desc }}</td>
+              <td>{{ i.upload_date }}</td>
+              <td>
+                <img src="{{ i.upload_file.url }}" alt="File" class="rounded-3 shadow-sm"
+                  style="width: 100px; height: 100px; object-fit: cover;">
+              </td>
+            </tr>
+            {% empty %}
+            <tr>
+              <td colspan="5" class="text-muted">No uploads yet.</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  {% if msg %}
+  <script>
+    alert("{{ msg }}");
+    window.location.href = "{% url 'User:Upload' %}";
+  </script>
+  {% endif %}
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>
